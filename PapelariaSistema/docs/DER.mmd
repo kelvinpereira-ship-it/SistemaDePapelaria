@@ -1,0 +1,120 @@
+erDiagram
+  USUARIOS ||--o{ VENDAS : registra
+  CLIENTES ||--o{ VENDAS : realiza
+  VENDAS ||--|{ ITENS_VENDA : contem
+  PRODUTOS ||--o{ ITENS_VENDA : vendido_em
+  CATEGORIAS ||--o{ PRODUTOS : classifica
+  FORNECEDORES ||--o{ PEDIDOS_COMPRA : recebe
+  USUARIOS ||--o{ PEDIDOS_COMPRA : solicita
+  PEDIDOS_COMPRA ||--|{ ITENS_PEDIDO_COMPRA : contem
+  PRODUTOS ||--o{ ITENS_PEDIDO_COMPRA : comprado_em
+  FORNECEDORES ||--o{ FORNECEDOR_PRODUTO : fornece
+  PRODUTOS ||--o{ FORNECEDOR_PRODUTO : oferecido_por
+  PRODUTOS ||--o| ESTOQUE : possui
+  PRODUTOS ||--o{ MOVIMENTACOES_ESTOQUE : movimentado
+  USUARIOS ||--o{ MOVIMENTACOES_ESTOQUE : registra
+  PROMOCOES ||--o{ PROMOCAO_PRODUTO : inclui
+  PRODUTOS ||--o{ PROMOCAO_PRODUTO : participa
+
+  USUARIOS {
+    int id_usuario PK
+    varchar nome
+    varchar email UK
+    varchar senha
+    enum perfil
+    boolean ativo
+  }
+  CLIENTES {
+    int id_cliente PK
+    varchar nome
+    varchar cpf UK
+    varchar telefone
+    varchar email
+    varchar endereco
+  }
+  CATEGORIAS {
+    int id_categoria PK
+    varchar nome UK
+    varchar descricao
+  }
+  FORNECEDORES {
+    int id_fornecedor PK
+    varchar nome
+    varchar cnpj UK
+    varchar telefone
+    varchar email
+    varchar endereco
+  }
+  PRODUTOS {
+    int id_produto PK
+    int id_categoria FK
+    varchar nome
+    varchar codigo_barras UK
+    decimal preco_custo
+    decimal preco_venda
+    boolean ativo
+  }
+  FORNECEDOR_PRODUTO {
+    int id_fornecedor PK, FK
+    int id_produto PK, FK
+    decimal preco_fornecido
+  }
+  ESTOQUE {
+    int id_estoque PK
+    int id_produto FK, UK
+    int quantidade_atual
+    int estoque_minimo
+  }
+  VENDAS {
+    int id_venda PK
+    int id_cliente FK
+    int id_usuario FK
+    datetime data_venda
+    decimal valor_total
+    enum status
+  }
+  ITENS_VENDA {
+    int id_item_venda PK
+    int id_venda FK
+    int id_produto FK
+    int quantidade
+    decimal preco_unitario
+    decimal subtotal
+  }
+  PEDIDOS_COMPRA {
+    int id_pedido_compra PK
+    int id_fornecedor FK
+    int id_usuario FK
+    datetime data_pedido
+    decimal valor_total
+    enum status
+  }
+  ITENS_PEDIDO_COMPRA {
+    int id_item_pedido PK
+    int id_pedido_compra FK
+    int id_produto FK
+    int quantidade
+    decimal preco_unitario
+    decimal subtotal
+  }
+  PROMOCOES {
+    int id_promocao PK
+    varchar nome
+    decimal percentual_desconto
+    date data_inicio
+    date data_fim
+    boolean ativa
+  }
+  PROMOCAO_PRODUTO {
+    int id_promocao PK, FK
+    int id_produto PK, FK
+  }
+  MOVIMENTACOES_ESTOQUE {
+    int id_movimentacao PK
+    int id_produto FK
+    int id_usuario FK
+    enum tipo
+    int quantidade
+    varchar motivo
+    datetime data_movimentacao
+  }
